@@ -1,0 +1,2093 @@
+
+<!doctype html>
+<html lang="ja" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+        <meta name="description" content="北星学園大学「ビッグデータ応用Ⅱ〔特徴量エンジニアリング〕」授業資料">
+      
+      
+        <meta name="author" content="小野原 彩香">
+      
+      
+        <link rel="canonical" href="https://aonoa68.github.io/bigdata-features/sessions/14/">
+      
+      
+        <link rel="prev" href="../13/">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.6">
+    
+    
+      
+        <title>第14回 最終プロジェクト報告 - ビッグデータ応用Ⅱ〔特徴量エンジニアリング〕</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.484c7ddc.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#14" class="md-skip">
+          コンテンツにスキップ
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="ヘッダー">
+    <a href="../.." title="ビッグデータ応用Ⅱ〔特徴量エンジニアリング〕" class="md-header__button md-logo" aria-label="ビッグデータ応用Ⅱ〔特徴量エンジニアリング〕" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            ビッグデータ応用Ⅱ〔特徴量エンジニアリング〕
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              第14回 最終プロジェクト報告
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="ダークモードに切り替え"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="ダークモードに切り替え" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="teal" data-md-color-accent="teal"  aria-label="ライトモードに切り替え"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="ライトモードに切り替え" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="検索" placeholder="検索" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="検索">
+        
+        <button type="reset" class="md-search__icon md-icon" title="クリア" aria-label="クリア" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+        <div class="md-search__suggest" data-md-component="search-suggest"></div>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            検索を初期化
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="ナビゲーション" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="ビッグデータ応用Ⅱ〔特徴量エンジニアリング〕" class="md-nav__button md-logo" aria-label="ビッグデータ応用Ⅱ〔特徴量エンジニアリング〕" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    ビッグデータ応用Ⅱ〔特徴量エンジニアリング〕
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ホーム
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    フェーズ1：基盤構築
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    フェーズ1：基盤構築
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第01回 再現可能な分析パイプライン
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第02回 座標変換と投影変換
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第03回 空間結合
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第04回 バッファ・最近傍分析
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    フェーズ2：特徴量生成
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    フェーズ2：特徴量生成
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第05回 カーネル密度推定（KDE）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第06回 ベクトルタイル
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第07回 プロンプトエンジニアリング
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第08回 LLM分析の再現性
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    フェーズ3：機械学習分析
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    フェーズ3：機械学習分析
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第09回 主成分分析（PCA）
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第10回 時空間データキューブ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第11回 k-meansクラスタリング
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第12回 PLS回帰
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../13/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第13回 DuckDBとPolars
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    統合と発表
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    統合と発表
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14回 最終プロジェクト報告
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    第14回 最終プロジェクト報告
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学習目標
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 最終プロジェクトの要件
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 最終プロジェクトの要件">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 プロジェクトの概要
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 必須の分析要素
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 発表の構成
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 発表の構成">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-15-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 発表構成テンプレート（15分発表 + 5分質疑）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 再現リポジトリのチェックリスト
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 再現リポジトリのチェックリスト">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 ディレクトリ構成
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 チェックリスト
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 発表当日のスケジュール
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 評価基準
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 評価基準">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 評価ルーブリック（合計100点）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 ピアレビューのガイドライン
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        まとめ（コースの振り返り）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="まとめ（コースの振り返り）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        コース全体の到達点
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修了後の発展学習リソース
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        担当教員からのメッセージ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目次">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目次
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        学習目標
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. 最終プロジェクトの要件
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. 最終プロジェクトの要件">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#11" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.1 プロジェクトの概要
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#12" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1.2 必須の分析要素
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. 発表の構成
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. 発表の構成">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21-15-5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2.1 発表構成テンプレート（15分発表 + 5分質疑）
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. 再現リポジトリのチェックリスト
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. 再現リポジトリのチェックリスト">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.1 ディレクトリ構成
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3.2 チェックリスト
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. 発表当日のスケジュール
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. 評価基準
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. 評価基準">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-100" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.1 評価ルーブリック（合計100点）
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5.2 ピアレビューのガイドライン
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        まとめ（コースの振り返り）
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="まとめ（コースの振り返り）">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        コース全体の到達点
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        修了後の発展学習リソース
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        担当教員からのメッセージ
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="14">第14回 最終プロジェクト報告<a class="headerlink" href="#14" title="Permanent link">&para;</a></h1>
+<p><strong>科目：ビッグデータ応用Ⅱ〔特徴量エンジニアリング〕</strong>
+<strong>担当：小野原彩香</strong>
+<strong>対象：3年生（後期）</strong></p>
+<hr />
+<h2 id="_1">学習目標<a class="headerlink" href="#_1" title="Permanent link">&para;</a></h2>
+<p>この回では、以下のことを達成します。</p>
+<ol>
+<li>構築した特徴量エンジニアリングパイプラインを第三者が再現できる形でまとめる</li>
+<li>分析の手法選択・結果・技術的制約を論理的に発表できる</li>
+<li>他の受講生の成果物に対して建設的なピアレビューができる</li>
+<li>修了後の発展学習の方向性を把握する</li>
+</ol>
+<hr />
+<h2 id="1">1. 最終プロジェクトの要件<a class="headerlink" href="#1" title="Permanent link">&para;</a></h2>
+<h3 id="11">1.1 プロジェクトの概要<a class="headerlink" href="#11" title="Permanent link">&para;</a></h3>
+<p>本プロジェクトは、地理空間LLMのログデータを対象とした<strong>特徴量エンジニアリングパイプライン</strong>の構築です。</p>
+<p>第三者（採点者・同僚・将来の自分）が、手順に従って実行すれば<strong>同じ結果が再現できる</strong>ことが最低要件です。</p>
+<h3 id="12">1.2 必須の分析要素<a class="headerlink" href="#12" title="Permanent link">&para;</a></h3>
+<p>以下の分析のうち、<strong>最低3つ</strong>を実施してください。</p>
+<table>
+<thead>
+<tr>
+<th>分析</th>
+<th>対応回</th>
+<th>最低要件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>PCA</td>
+<td>第9回</td>
+<td>スクリープロット＋バイプロット＋次元数の選択根拠</td>
+</tr>
+<tr>
+<td>時空間データキューブ</td>
+<td>第10回</td>
+<td>時間×空間の集計テーブル＋可視化2種類以上</td>
+</tr>
+<tr>
+<td>k-meansクラスタリング</td>
+<td>第11回</td>
+<td>最適k選択プロセス＋地図表示＋クラスタ解釈</td>
+</tr>
+<tr>
+<td>PLS回帰</td>
+<td>第12回</td>
+<td>VIPスコア＋CV評価＋残差の空間可視化</td>
+</tr>
+<tr>
+<td>DuckDB/Polarsパイプライン</td>
+<td>第13回</td>
+<td>SQL集計＋空間関数の利用＋Parquet永続化</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="2">2. 発表の構成<a class="headerlink" href="#2" title="Permanent link">&para;</a></h2>
+<h3 id="21-15-5">2.1 発表構成テンプレート（15分発表 + 5分質疑）<a class="headerlink" href="#21-15-5" title="Permanent link">&para;</a></h3>
+<p><strong>スライド構成の目安（10〜15枚）：</strong></p>
+<hr />
+<p><strong>スライド1：タイトル</strong>
+- タイトル（分析テーマを明確に）
+- 学籍番号・氏名
+- 発表日</p>
+<hr />
+<p><strong>スライド2：問題設定と動機</strong></p>
+<p>記述すべきこと：
+- どのような問いに答えようとしたか
+- なぜその問いが重要か（地理空間LLMの文脈で）
+- 分析の対象（どの期間・地域・ログのサブセットを使ったか）</p>
+<p>例：</p>
+<blockquote>
+<p>「北海道の地名を含むクエリでエラーが多発している。地名あいまいさ以外にどのような空間的要因がエラー発生率と関連しているかを明らかにする。」</p>
+</blockquote>
+<hr />
+<p><strong>スライド3：データ概要</strong></p>
+<p>記述すべきこと：
+- 使用したデータの概要（レコード数、期間、地理的範囲）
+- 使用した特徴量のリスト（なぜその特徴量を選んだか）
+- 前処理の内容（欠損値処理、外れ値処理、標準化など）</p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>例：使用データ
+<a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>- LLMログ: 823,145件（2024/1/1〜2024/3/31）
+<a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>- グリッドサイズ: 0.01度×0.01度（約1km格子）
+<a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>- 有効グリッドセル数: 1,247セル（クエリ数20件以上）
+<a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a>- 特徴量: 11次元（密度系4、距離系2、時間パターン系3、その他2）
+</code></pre></div>
+<hr />
+<p><strong>スライド4：手法選択の理由</strong></p>
+<p>記述すべきこと：
+- 実施した分析手法の一覧
+- なぜその手法を選んだか（代替手法との比較）
+- パイプラインの全体像（データの流れ）</p>
+<p>例：</p>
+<blockquote>
+<p>「特徴量が11次元と多く多重共線性があったため、単純な重回帰ではなくPLS回帰を選択した。k-meansの前にPCAで次元削減を行い、距離指標の歪みを軽減した。」</p>
+</blockquote>
+<hr />
+<p><strong>スライド5〜9：分析結果</strong></p>
+<p>各分析手法につき1〜2枚。</p>
+<p>必ず含めること：
+- 主要な可視化（グラフ・地図）
+- 数値的な評価指標（R²、シルエットスコア、累積寄与率など）
+- 「この結果は何を意味するか」の1〜2文の解釈</p>
+<hr />
+<p><strong>スライド10：技術的制約・課題</strong></p>
+<p>記述すべきこと：
+- 分析中に直面した問題と対処法
+- モデルの限界（何が説明できなかったか）
+- データの制約（バイアス、サンプルサイズ、期間など）</p>
+<p>例：</p>
+<blockquote>
+<p>「農村部のグリッドセルはクエリ数が少なく、エラー率の推定が不安定だった。20件という閾値はやや恣意的であり、感度分析が必要だった。」</p>
+</blockquote>
+<hr />
+<p><strong>スライド11：今後の発展</strong></p>
+<p>記述すべきこと：
+- 今回できなかったが、やりたかったこと
+- 精度向上のために試すべきアプローチ
+- 実応用に向けた課題</p>
+<hr />
+<p><strong>スライド12：まとめ</strong></p>
+<ul>
+<li>問いへの答え（3行以内）</li>
+<li>発見した知見のうち最も重要な1点</li>
+<li>再現リポジトリのURL（または提出場所）</li>
+</ul>
+<hr />
+<h2 id="3">3. 再現リポジトリのチェックリスト<a class="headerlink" href="#3" title="Permanent link">&para;</a></h2>
+<p>提出前に、以下をすべて確認してください。チェックが入らない項目がある場合、減点対象になります。</p>
+<h3 id="31">3.1 ディレクトリ構成<a class="headerlink" href="#31" title="Permanent link">&para;</a></h3>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>my_project/
+<a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a>├── README.md                  ← 必須：再現手順を記載
+<a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a>├── Makefile                   ← 必須：make allで全処理が再現可能
+<a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a>├── requirements.txt           ← 必須：または environment.yml
+<a id="__codelineno-1-5" name="__codelineno-1-5" href="#__codelineno-1-5"></a>├── data/
+<a id="__codelineno-1-6" name="__codelineno-1-6" href="#__codelineno-1-6"></a>│   ├── README.md              ← 必須：データの説明と入手方法
+<a id="__codelineno-1-7" name="__codelineno-1-7" href="#__codelineno-1-7"></a>│   ├── llm_geo_logs.parquet   ← 学内共有データ（コミット不要）
+<a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>│   └── (中間データは .gitignore)
+<a id="__codelineno-1-9" name="__codelineno-1-9" href="#__codelineno-1-9"></a>├── src/
+<a id="__codelineno-1-10" name="__codelineno-1-10" href="#__codelineno-1-10"></a>│   ├── 01_build_cube.py       ← DuckDB集計
+<a id="__codelineno-1-11" name="__codelineno-1-11" href="#__codelineno-1-11"></a>│   ├── 02_feature_engineering.py
+<a id="__codelineno-1-12" name="__codelineno-1-12" href="#__codelineno-1-12"></a>│   ├── 03_pca.py
+<a id="__codelineno-1-13" name="__codelineno-1-13" href="#__codelineno-1-13"></a>│   ├── 04_kmeans.py
+<a id="__codelineno-1-14" name="__codelineno-1-14" href="#__codelineno-1-14"></a>│   └── 05_pls_regression.py
+<a id="__codelineno-1-15" name="__codelineno-1-15" href="#__codelineno-1-15"></a>├── notebooks/
+<a id="__codelineno-1-16" name="__codelineno-1-16" href="#__codelineno-1-16"></a>│   └── exploratory_analysis.ipynb
+<a id="__codelineno-1-17" name="__codelineno-1-17" href="#__codelineno-1-17"></a>├── output/
+<a id="__codelineno-1-18" name="__codelineno-1-18" href="#__codelineno-1-18"></a>│   ├── figures/               ← 図の出力先
+<a id="__codelineno-1-19" name="__codelineno-1-19" href="#__codelineno-1-19"></a>│   └── .gitkeep              ← 空ディレクトリを保持
+<a id="__codelineno-1-20" name="__codelineno-1-20" href="#__codelineno-1-20"></a>└── .gitignore
+</code></pre></div>
+<h3 id="32">3.2 チェックリスト<a class="headerlink" href="#32" title="Permanent link">&para;</a></h3>
+<p><strong>READMEの内容</strong></p>
+<ul>
+<li>[ ] プロジェクトの目的・問いが1段落で説明されている</li>
+<li>[ ] 動作環境（OS, Pythonバージョン）が明記されている</li>
+<li>[ ] セットアップ手順が記載されている（<code>pip install -r requirements.txt</code>など）</li>
+<li>[ ] <code>make all</code>でどのファイルが生成されるかが説明されている</li>
+<li>[ ] 主要な出力ファイル（図・データ）の説明がある</li>
+</ul>
+<p><strong>Makefileの内容</strong></p>
+<ul>
+<li>[ ] <code>make all</code>を実行すると全パイプラインが再現できる</li>
+<li>[ ] 依存関係が正しく記述されている（中間ファイルの前後関係）</li>
+<li>[ ] <code>make clean</code>で中間生成ファイルを削除できる</li>
+<li>[ ] 各ターゲットにコメントが付いている</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c"># Makefile 例</span>
+<a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="nf">.PHONY</span><span class="o">:</span><span class="w"> </span><span class="n">all</span> <span class="n">clean</span> <span class="n">setup</span>
+<a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a>
+<a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="nf">setup</span><span class="o">:</span>
+<a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">    </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.txt
+<a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span>python<span class="w"> </span>-c<span class="w"> </span><span class="s2">&quot;import duckdb; duckdb.connect().execute(&#39;INSTALL spatial;&#39;)&quot;</span>
+<a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a>
+<a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="nf">data/cube_daily.parquet</span><span class="o">:</span><span class="w"> </span><span class="n">data</span>/<span class="n">llm_geo_logs</span>.<span class="n">parquet</span>
+<a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a><span class="w">    </span>python<span class="w"> </span>src/01_build_cube.py
+<a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a>
+<a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="nf">data/spatial_features.parquet</span><span class="o">:</span><span class="w"> </span><span class="n">data</span>/<span class="n">cube_daily</span>.<span class="n">parquet</span>
+<a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">    </span>python<span class="w"> </span>src/02_feature_engineering.py
+<a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a>
+<a id="__codelineno-2-14" name="__codelineno-2-14" href="#__codelineno-2-14"></a><span class="nf">output/figures/scree_plot.png</span><span class="o">:</span><span class="w"> </span><span class="n">data</span>/<span class="n">spatial_features</span>.<span class="n">parquet</span>
+<a id="__codelineno-2-15" name="__codelineno-2-15" href="#__codelineno-2-15"></a><span class="w">    </span>python<span class="w"> </span>src/03_pca.py
+<a id="__codelineno-2-16" name="__codelineno-2-16" href="#__codelineno-2-16"></a>
+<a id="__codelineno-2-17" name="__codelineno-2-17" href="#__codelineno-2-17"></a><span class="nf">output/figures/cluster_map.png</span><span class="o">:</span><span class="w"> </span><span class="n">data</span>/<span class="n">spatial_features</span>.<span class="n">parquet</span>
+<a id="__codelineno-2-18" name="__codelineno-2-18" href="#__codelineno-2-18"></a><span class="w">    </span>python<span class="w"> </span>src/04_kmeans.py
+<a id="__codelineno-2-19" name="__codelineno-2-19" href="#__codelineno-2-19"></a>
+<a id="__codelineno-2-20" name="__codelineno-2-20" href="#__codelineno-2-20"></a><span class="nf">output/figures/vip_scores.png</span><span class="o">:</span><span class="w"> </span><span class="n">data</span>/<span class="n">spatial_features</span>.<span class="n">parquet</span>
+<a id="__codelineno-2-21" name="__codelineno-2-21" href="#__codelineno-2-21"></a><span class="w">    </span>python<span class="w"> </span>src/05_pls_regression.py
+<a id="__codelineno-2-22" name="__codelineno-2-22" href="#__codelineno-2-22"></a>
+<a id="__codelineno-2-23" name="__codelineno-2-23" href="#__codelineno-2-23"></a><span class="nf">all</span><span class="o">:</span><span class="w"> </span><span class="n">output</span>/<span class="n">figures</span>/<span class="n">scree_plot</span>.<span class="n">png</span> \
+<a id="__codelineno-2-24" name="__codelineno-2-24" href="#__codelineno-2-24"></a>     <span class="n">output</span>/<span class="n">figures</span>/<span class="n">cluster_map</span>.<span class="n">png</span> \
+<a id="__codelineno-2-25" name="__codelineno-2-25" href="#__codelineno-2-25"></a>     <span class="n">output</span>/<span class="n">figures</span>/<span class="n">vip_scores</span>.<span class="n">png</span>
+<a id="__codelineno-2-26" name="__codelineno-2-26" href="#__codelineno-2-26"></a>
+<a id="__codelineno-2-27" name="__codelineno-2-27" href="#__codelineno-2-27"></a><span class="nf">clean</span><span class="o">:</span>
+<a id="__codelineno-2-28" name="__codelineno-2-28" href="#__codelineno-2-28"></a><span class="w">    </span>rm<span class="w"> </span>-f<span class="w"> </span>data/cube_daily.parquet
+<a id="__codelineno-2-29" name="__codelineno-2-29" href="#__codelineno-2-29"></a><span class="w">    </span>rm<span class="w"> </span>-f<span class="w"> </span>data/spatial_features.parquet
+<a id="__codelineno-2-30" name="__codelineno-2-30" href="#__codelineno-2-30"></a><span class="w">    </span>rm<span class="w"> </span>-f<span class="w"> </span>output/figures/*.png
+</code></pre></div>
+<p><strong>requirements.txtの内容</strong></p>
+<ul>
+<li>[ ] バージョンが明記されている（例：<code>polars==0.20.3</code>）</li>
+<li>[ ] 実際に使ったライブラリが過不足なく記載されている</li>
+<li>[ ] <code>pip install -r requirements.txt</code>でエラーなくインストールできる</li>
+</ul>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a># requirements.txt 例
+<a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>duckdb==0.10.2
+<a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>polars==0.20.15
+<a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>pyarrow==15.0.2
+<a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>geopandas==0.14.3
+<a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>scikit-learn==1.4.1
+<a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>matplotlib==3.8.3
+<a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>seaborn==0.13.2
+<a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>xarray==2024.2.0
+<a id="__codelineno-3-10" name="__codelineno-3-10" href="#__codelineno-3-10"></a>shapely==2.0.3
+<a id="__codelineno-3-11" name="__codelineno-3-11" href="#__codelineno-3-11"></a>numpy==1.26.4
+<a id="__codelineno-3-12" name="__codelineno-3-12" href="#__codelineno-3-12"></a>pandas==2.2.1
+<a id="__codelineno-3-13" name="__codelineno-3-13" href="#__codelineno-3-13"></a>jupyterlab==4.1.5
+</code></pre></div>
+<p><strong>data/READMEの内容</strong></p>
+<ul>
+<li>[ ] 各データファイルの説明（何のデータか、取得元）</li>
+<li>[ ] 使用するデータの入手方法（学内共有の場合はその旨と場所）</li>
+<li>[ ] 各ファイルのスキーマ（列名・型・説明）</li>
+<li>[ ] データの権利・使用上の注意（匿名化の内容など）</li>
+</ul>
+<p><strong>コードの品質</strong></p>
+<ul>
+<li>[ ] 各スクリプトにdocstring（処理の説明）が記述されている</li>
+<li>[ ] ハードコードされたパスがない（<code>config.py</code>や環境変数で管理）</li>
+<li>[ ] <code>main()</code>関数がある（または実行順序が明確）</li>
+<li>[ ] エラーメッセージが適切に出力される</li>
+</ul>
+<p><strong>出力サンプルの確認</strong></p>
+<ul>
+<li>[ ] <code>output/figures/</code>に少なくとも5枚の図がある</li>
+<li>[ ] 図のファイル名が内容を表している（例：<code>scree_plot.png</code>）</li>
+<li>[ ] 図のDPI・サイズが適切（スライドに使えるクオリティ）</li>
+</ul>
+<hr />
+<h2 id="4">4. 発表当日のスケジュール<a class="headerlink" href="#4" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>時間</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13:00〜13:10</td>
+<td>趣旨説明・ピアレビューシートの配布</td>
+</tr>
+<tr>
+<td>13:10〜14:20</td>
+<td>発表セッション1（4名 × 20分）</td>
+</tr>
+<tr>
+<td>14:20〜14:30</td>
+<td>休憩</td>
+</tr>
+<tr>
+<td>14:30〜15:40</td>
+<td>発表セッション2（4名 × 20分）</td>
+</tr>
+<tr>
+<td>15:40〜16:00</td>
+<td>ピアレビューの集計・全体ディスカッション</td>
+</tr>
+<tr>
+<td>16:00〜16:10</td>
+<td>担当教員によるフィードバック・コースの振り返り</td>
+</tr>
+</tbody>
+</table>
+<p><strong>発表の注意事項：</strong>
+- 発表は15分、質疑は5分（厳守）
+- スライドはPDF形式でUSBまたはメールで事前提出（前日12時締切）
+- 実行デモを行う場合は、事前に動作確認すること
+- Jupyterノートブックのデモは原則禁止（スライドに結果を貼り付けること）</p>
+<hr />
+<h2 id="5">5. 評価基準<a class="headerlink" href="#5" title="Permanent link">&para;</a></h2>
+<h3 id="51-100">5.1 評価ルーブリック（合計100点）<a class="headerlink" href="#51-100" title="Permanent link">&para;</a></h3>
+<hr />
+<p><strong>A. 再現性（20点）</strong></p>
+<table>
+<thead>
+<tr>
+<th>点数</th>
+<th>基準</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18〜20</td>
+<td><code>make all</code>で全処理が完全に再現できる。READMEが詳細で、別の人が初見で実行できる</td>
+</tr>
+<tr>
+<td>14〜17</td>
+<td>概ね再現できるが、一部手動作業が必要</td>
+</tr>
+<tr>
+<td>10〜13</td>
+<td>再現できる部分とできない部分がある。説明が不十分</td>
+</tr>
+<tr>
+<td>5〜9</td>
+<td>スクリプトはあるが、依存関係や手順が不明瞭で再現が困難</td>
+</tr>
+<tr>
+<td>0〜4</td>
+<td>提出物が不完全。再現がほぼ不可能</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>B. 空間特徴量の設計（20点）</strong></p>
+<table>
+<thead>
+<tr>
+<th>点数</th>
+<th>基準</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18〜20</td>
+<td>複数の視点（密度・距離・時間パターン・テキスト特性）から特徴量を設計し、選択の根拠が明示されている</td>
+</tr>
+<tr>
+<td>14〜17</td>
+<td>適切な特徴量を複数設計しているが、選択根拠の説明がやや薄い</td>
+</tr>
+<tr>
+<td>10〜13</td>
+<td>授業で扱ったデータをそのまま使用。独自の工夫が少ない</td>
+</tr>
+<tr>
+<td>5〜9</td>
+<td>特徴量が少ない、または空間的な意味が説明されていない</td>
+</tr>
+<tr>
+<td>0〜4</td>
+<td>特徴量エンジニアリングが実施されていない</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>C. 分析の妥当性（20点）</strong></p>
+<table>
+<thead>
+<tr>
+<th>点数</th>
+<th>基準</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18〜20</td>
+<td>手法選択の理由が論理的。評価指標を適切に使用。限界を正直に記述している</td>
+</tr>
+<tr>
+<td>14〜17</td>
+<td>手法は適切だが、評価や限界の記述がやや不足</td>
+</tr>
+<tr>
+<td>10〜13</td>
+<td>手法を実行しているが、なぜその手法か・結果の意味の説明が不足</td>
+</tr>
+<tr>
+<td>5〜9</td>
+<td>手法の使い方に誤りがある、または評価を行っていない</td>
+</tr>
+<tr>
+<td>0〜4</td>
+<td>分析が実施されていない</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>D. 可視化（15点）</strong></p>
+<table>
+<thead>
+<tr>
+<th>点数</th>
+<th>基準</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13〜15</td>
+<td>図が豊富で情報が整理されている。軸ラベル・タイトル・凡例が日本語で完備</td>
+</tr>
+<tr>
+<td>10〜12</td>
+<td>必要な図はあるが、一部が不完全またはラベルが不足</td>
+</tr>
+<tr>
+<td>7〜9</td>
+<td>図が少ない、または見づらい</td>
+</tr>
+<tr>
+<td>3〜6</td>
+<td>図がほとんどない</td>
+</tr>
+<tr>
+<td>0〜2</td>
+<td>可視化なし</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>E. 考察（15点）</strong></p>
+<table>
+<thead>
+<tr>
+<th>点数</th>
+<th>基準</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>13〜15</td>
+<td>結果の解釈が深く、地理的・技術的な文脈と結びついている。次のステップを具体的に提案している</td>
+</tr>
+<tr>
+<td>10〜12</td>
+<td>結果の解釈はあるが、やや表面的。次のステップが漠然としている</td>
+</tr>
+<tr>
+<td>7〜9</td>
+<td>結果の説明にとどまり、解釈・考察が不足</td>
+</tr>
+<tr>
+<td>3〜6</td>
+<td>考察がほぼない</td>
+</tr>
+<tr>
+<td>0〜2</td>
+<td>まとめなし</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<p><strong>F. プレゼンテーション（10点）</strong></p>
+<table>
+<thead>
+<tr>
+<th>点数</th>
+<th>基準</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>9〜10</td>
+<td>時間を守り、聴衆に伝わる説明。質疑に的確に答えられる</td>
+</tr>
+<tr>
+<td>7〜8</td>
+<td>おおむね伝わるが、説明の順序や速さに改善点がある</td>
+</tr>
+<tr>
+<td>5〜6</td>
+<td>スライドを読み上げているだけ、または時間超過</td>
+</tr>
+<tr>
+<td>3〜4</td>
+<td>大幅な時間超過または発表が不完全</td>
+</tr>
+<tr>
+<td>0〜2</td>
+<td>発表なし</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3 id="52">5.2 ピアレビューのガイドライン<a class="headerlink" href="#52" title="Permanent link">&para;</a></h3>
+<p>各発表に対して、以下の観点でコメントを記入してください。</p>
+<p><strong>記入シートの構成：</strong></p>
+<div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>発表者：___________
+<a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a>レビュアー：___________
+<a id="__codelineno-4-3" name="__codelineno-4-3" href="#__codelineno-4-3"></a>
+<a id="__codelineno-4-4" name="__codelineno-4-4" href="#__codelineno-4-4"></a>1. 最も良かった点（具体的に）：
+<a id="__codelineno-4-5" name="__codelineno-4-5" href="#__codelineno-4-5"></a>   （自由記述、2〜3文）
+<a id="__codelineno-4-6" name="__codelineno-4-6" href="#__codelineno-4-6"></a>
+<a id="__codelineno-4-7" name="__codelineno-4-7" href="#__codelineno-4-7"></a>2. 改善するとさらに良くなる点（建設的に）：
+<a id="__codelineno-4-8" name="__codelineno-4-8" href="#__codelineno-4-8"></a>   （自由記述、2〜3文）
+<a id="__codelineno-4-9" name="__codelineno-4-9" href="#__codelineno-4-9"></a>
+<a id="__codelineno-4-10" name="__codelineno-4-10" href="#__codelineno-4-10"></a>3. 特徴量設計について：
+<a id="__codelineno-4-11" name="__codelineno-4-11" href="#__codelineno-4-11"></a>   独創的だと感じた特徴量はありましたか？それはなぜですか？
+<a id="__codelineno-4-12" name="__codelineno-4-12" href="#__codelineno-4-12"></a>   （自由記述）
+<a id="__codelineno-4-13" name="__codelineno-4-13" href="#__codelineno-4-13"></a>
+<a id="__codelineno-4-14" name="__codelineno-4-14" href="#__codelineno-4-14"></a>4. 技術的な発見（学んだこと）：
+<a id="__codelineno-4-15" name="__codelineno-4-15" href="#__codelineno-4-15"></a>   この発表から自分の分析に活かせることは何ですか？
+<a id="__codelineno-4-16" name="__codelineno-4-16" href="#__codelineno-4-16"></a>   （自由記述、1〜2文）
+<a id="__codelineno-4-17" name="__codelineno-4-17" href="#__codelineno-4-17"></a>
+<a id="__codelineno-4-18" name="__codelineno-4-18" href="#__codelineno-4-18"></a>5. 総合評価（5段階）：
+<a id="__codelineno-4-19" name="__codelineno-4-19" href="#__codelineno-4-19"></a>   [ ] 5: 非常に優れている
+<a id="__codelineno-4-20" name="__codelineno-4-20" href="#__codelineno-4-20"></a>   [ ] 4: 優れている
+<a id="__codelineno-4-21" name="__codelineno-4-21" href="#__codelineno-4-21"></a>   [ ] 3: 標準的
+<a id="__codelineno-4-22" name="__codelineno-4-22" href="#__codelineno-4-22"></a>   [ ] 2: 改善が必要
+<a id="__codelineno-4-23" name="__codelineno-4-23" href="#__codelineno-4-23"></a>   [ ] 1: 大幅な改善が必要
+</code></pre></div>
+<p><strong>ピアレビューのマナー：</strong>
+- 「〇〇が悪い」ではなく「〇〇をこうすると改善できる」という形で記述する
+- 発表者が傷つく個人的な批判は禁止
+- 全員分の発表に対して、誠実にコメントを記入する（ピアレビュー自体が評価対象）</p>
+<hr />
+<h2 id="_2">まとめ（コースの振り返り）<a class="headerlink" href="#_2" title="Permanent link">&para;</a></h2>
+<h3 id="_3">コース全体の到達点<a class="headerlink" href="#_3" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>回</th>
+<th>テーマ</th>
+<th>主要スキル</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第1〜4回</td>
+<td>地理空間データの基礎</td>
+<td>GeoPandas, Shapely, 座標系変換</td>
+</tr>
+<tr>
+<td>第5〜6回</td>
+<td>ログデータの前処理</td>
+<td>Polars, 欠損値処理, 時系列整形</td>
+</tr>
+<tr>
+<td>第7〜8回</td>
+<td>空間特徴量の抽出</td>
+<td>カーネル密度推定, 空間自己相関</td>
+</tr>
+<tr>
+<td>第9回</td>
+<td>PCA</td>
+<td>次元削減, スクリープロット, バイプロット</td>
+</tr>
+<tr>
+<td>第10回</td>
+<td>時空間キューブ</td>
+<td>xarray, 時間集計, ヒートマップカレンダー</td>
+</tr>
+<tr>
+<td>第11回</td>
+<td>k-meansクラスタリング</td>
+<td>地域類型化, エルボー法, コロプレスマップ</td>
+</tr>
+<tr>
+<td>第12回</td>
+<td>PLS回帰</td>
+<td>VIPスコア, 交差検証, 残差分析</td>
+</tr>
+<tr>
+<td>第13回</td>
+<td>DuckDB + Polars</td>
+<td>空間SQL, 高速集計, Makefile</td>
+</tr>
+<tr>
+<td>第14回</td>
+<td>最終発表</td>
+<td>再現リポジトリ, プレゼンテーション</td>
+</tr>
+</tbody>
+</table>
+<h3 id="_4">修了後の発展学習リソース<a class="headerlink" href="#_4" title="Permanent link">&para;</a></h3>
+<p><strong>データベース・クエリ</strong>
+- PostGIS（PostgreSQL + 地理空間拡張）：実務用途のスケールで使える本格的な地理空間DB
+  - 公式ドキュメント：https://postgis.net/documentation/
+- Apache Sedona（旧GeoSpark）：Spark上の分散地理空間処理</p>
+<p><strong>大規模データ処理</strong>
+- Dask：pandasのAPIで並列・分散処理
+  - <code>pip install dask</code>
+- Apache Arrow + Parquet：高速なデータ形式と交換フォーマット
+- Ray：分散機械学習パイプライン</p>
+<p><strong>GPU加速</strong>
+- cuDF（RAPIDS）：GPU上で動くDataFrame（Polarsより10〜100倍速いケースも）
+  - 条件：NVIDIA GPU必須
+- cuML：GPU上のscikit-learn互換機械学習ライブラリ</p>
+<p><strong>地理空間機械学習</strong>
+- pysal：空間統計・空間計量経済学
+- libpysal：空間重み行列の構築
+- Spatially-aware ML：地理的加重回帰（GWR）</p>
+<p><strong>LLM・テキスト×地理空間</strong>
+- GeoAI：地理情報×AIの研究領域
+- GeoNLP：地名・空間表現の自然言語処理</p>
+<p><strong>可視化</strong>
+- Kepler.gl：大規模地理データのインタラクティブ可視化
+- Deck.gl：WebGLベースの地理可視化
+- Folium：Pythonからleafletマップを生成</p>
+<p><strong>学習リソース</strong>
+- Geographic Data Science with Python（オープンテキスト）：https://geographicdata.science/book
+- Spatial Data Science：https://spatialdata.science
+- DuckDB ドキュメント：https://duckdb.org/docs/</p>
+<hr />
+<h3 id="_5">担当教員からのメッセージ<a class="headerlink" href="#_5" title="Permanent link">&para;</a></h3>
+<p>本コースを通じて、みなさんは「データを持ってくる」だけでなく、「データから意味のある特徴量を設計し、分析し、再現可能な形で伝える」という一連のサイクルを経験しました。</p>
+<p>特に強調したいのは<strong>再現性</strong>です。分析結果がどれほど優れていても、他の人が確認できなければ科学的・工学的な価値は半減します。Makefile一発で再現できるパイプラインを書く習慣は、今後の研究・業務でも必ず役立ちます。</p>
+<p>地理空間データとLLMの組み合わせは、まだ発展途上の領域です。本コースで学んだ手法と思考法を出発点に、ぜひ自分の問いを見つけてください。</p>
+<p>お疲れさまでした。</p>
+<hr />
+<p><strong>提出物一覧：</strong>
+- スライド（PDF形式）：発表前日12時まで
+- 再現リポジトリ（ZIPまたはGitHub URL）：発表当日中
+- ピアレビューシート：発表会終了後30分以内</p>
+<hr />
+<p><em>作成：小野原彩香 / ビッグデータ応用Ⅱ〔特徴量エンジニアリング〕</em></p>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  ページトップへ戻る
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="フッター" >
+        
+          
+          <a href="../13/" class="md-footer__link md-footer__link--prev" aria-label="前: 第13回 DuckDBとPolars">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                前
+              </span>
+              <div class="md-ellipsis">
+                第13回 DuckDBとPolars
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["navigation.instant", "navigation.tracking", "navigation.top", "navigation.footer", "search.suggest", "search.highlight", "content.code.copy", "toc.follow"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u30b3\u30d4\u30fc\u3057\u307e\u3057\u305f", "clipboard.copy": "\u30af\u30ea\u30c3\u30d7\u30dc\u30fc\u30c9\u3078\u30b3\u30d4\u30fc", "search.result.more.one": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3082\u30461\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.more.other": "\u3053\u306e\u30da\u30fc\u30b8\u5185\u306b\u3042\u3068#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.none": "\u4f55\u3082\u898b\u3064\u304b\u308a\u307e\u305b\u3093\u3067\u3057\u305f", "search.result.one": "1\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.other": "#\u4ef6\u898b\u3064\u304b\u308a\u307e\u3057\u305f", "search.result.placeholder": "\u691c\u7d22\u30ad\u30fc\u30ef\u30fc\u30c9\u3092\u5165\u529b\u3057\u3066\u304f\u3060\u3055\u3044", "search.result.term.missing": "\u691c\u7d22\u306b\u542b\u307e\u308c\u306a\u3044", "select.version": "\u30d0\u30fc\u30b8\u30e7\u30f3\u5207\u308a\u66ff\u3048"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.79ae519e.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  </body>
+</html>
