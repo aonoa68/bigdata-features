@@ -1,0 +1,80 @@
+site_name: ビッグデータ応用Ⅱ〔特徴量エンジニアリング〕
+site_description: 北星学園大学「ビッグデータ応用Ⅱ〔特徴量エンジニアリング〕」授業資料
+site_author: 小野原 彩香
+site_url: https://aonoa68.github.io/bigdata-features/
+
+theme:
+  name: material
+  language: ja
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-night
+        name: ダークモードに切り替え
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: teal
+      toggle:
+        icon: material/weather-sunny
+        name: ライトモードに切り替え
+  features:
+    - navigation.instant
+    - navigation.tracking
+    - navigation.top
+    - navigation.footer
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - toc.follow
+  icon:
+    repo: fontawesome/brands/github
+
+plugins:
+  - search:
+      lang:
+        - ja
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.tabbed:
+      alternate_style: true
+  - pymdownx.arithmatex:
+      generic: true
+  - tables
+  - attr_list
+  - md_in_html
+  - toc:
+      permalink: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js
+
+nav:
+  - ホーム: index.md
+  - フェーズ1：基盤構築:
+    - 第01回 再現可能な分析パイプライン: sessions/01.md
+    - 第02回 座標変換と投影変換: sessions/02.md
+    - 第03回 空間結合: sessions/03.md
+    - 第04回 バッファ・最近傍分析: sessions/04.md
+  - フェーズ2：特徴量生成:
+    - 第05回 カーネル密度推定（KDE）: sessions/05.md
+    - 第06回 ベクトルタイル: sessions/06.md
+    - 第07回 プロンプトエンジニアリング: sessions/07.md
+    - 第08回 LLM分析の再現性: sessions/08.md
+  - フェーズ3：機械学習分析:
+    - 第09回 主成分分析（PCA）: sessions/09.md
+    - 第10回 時空間データキューブ: sessions/10.md
+    - 第11回 k-meansクラスタリング: sessions/11.md
+    - 第12回 PLS回帰: sessions/12.md
+    - 第13回 DuckDBとPolars: sessions/13.md
+  - 統合と発表:
+    - 第14回 最終プロジェクト報告: sessions/14.md
