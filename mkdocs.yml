@@ -3,6 +3,11 @@ site_description: 北星学園大学「ビッグデータ応用Ⅱ〔特徴量�
 site_author: 小野原 彩香
 site_url: https://aonoa68.github.io/bigdata-features/
 
+# 🔴 docs/ の下は nav に載せなくても公開される。点検記録を出さないための除外。
+#    kodo-keiryo と同じ書き方（2026-12-18 追加）。
+exclude_docs: |
+  _review/
+
 theme:
   name: material
   language: ja
